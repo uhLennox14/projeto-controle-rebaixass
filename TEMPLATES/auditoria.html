@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auditoria</title>
+    <style>
+        body {
+            background-color: #4b3b5a;
+            font-family: Arial;
+            color: white;
+            margin: 0;
+        }
+
+        .pagina {
+            width: min(1400px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 30px 0;
+        }
+
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .titulo {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #2f2438;
+        }
+
+        .botao {
+            background-color: #2f2438;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.12);
+            display: inline-block;
+        }
+
+        .painel {
+            background: rgba(22, 15, 30, 0.32);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 16px;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(31, 24, 40, 0.72);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 12px 8px;
+            font-size: 14px;
+        }
+
+        td {
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 14px;
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        tr:hover td {
+            background-color: rgba(255,255,255,0.06);
+        }
+
+        .tabela-wrapper {
+            overflow-x: auto;
+        }
+
+        .acao {
+            font-weight: bold;
+        }
+
+        .criar { color: #8dff6a; }
+        .atualizar { color: #ffd36a; }
+        .excluir { color: #ff9d9d; }
+        .backup { color: #9dd6ff; }
+        .exportar { color: #d3b3ff; }
+    </style>
+</head>
+<body>
+
+<div class="pagina">
+    <div class="topo">
+        <h1 class="titulo">Auditoria do Sistema</h1>
+        <a href="/" class="botao">Voltar</a>
+    </div>
+
+    <div class="painel">
+        <div class="tabela-wrapper">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuário</th>
+                    <th>Ação</th>
+                    <th>Entidade</th>
+                    <th>Referência</th>
+                    <th>Descrição</th>
+                    <th>Data/Hora</th>
+                </tr>
+
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log[0] }}</td>
+                    <td>{{ log[1] }}</td>
+                    <td class="acao
+                        {% if log[2] == 'CRIAR' %}criar{% endif %}
+                        {% if log[2] == 'ATUALIZAR' %}atualizar{% endif %}
+                        {% if log[2] == 'EXCLUIR' %}excluir{% endif %}
+                        {% if log[2] == 'BACKUP' %}backup{% endif %}
+                        {% if log[2] == 'EXPORTAR' %}exportar{% endif %}
+                    ">
+                        {{ log[2] }}
+                    </td>
+                    <td>{{ log[3] }}</td>
+                    <td>{{ log[4] }}</td>
+                    <td>{{ log[5] }}</td>
+                    <td>{{ log[6] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Controle</title>
+
+    <style>
+        body {
+            background-color: #4b3b5a;
+            font-family: Arial;
+            color: white;
+            margin: 0;
+        }
+
+        .topo {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 24px 18px 8px 18px;
+            gap: 12px;
+        }
+
+        .titulo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #2f2438;
+        }
+
+        .topo-direita {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .usuario-badge {
+            background-color: #2f2438;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.12);
+            font-size: 13px;
+        }
+
+        .botao {
+            background-color: #2f2438;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .painel-home {
+            width: min(1040px, calc(100% - 32px));
+            margin: 18px auto 0 auto;
+            background: rgba(22, 15, 30, 0.28);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 16px;
+            padding: 18px;
+            box-sizing: border-box;
+        }
+
+        .resumo-topo {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .mini-card {
+            background: #2f2438;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+        }
+
+        .mini-card .label {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mini-card .numero {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .mini-card .numero.negativo {
+            color: #ff9d9d;
+        }
+
+        .mini-card .numero.positivo {
+            color: #cfffca;
+        }
+
+        .area-controles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .bloco-controle {
+            background: #2f2438;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .bloco-titulo {
+            font-size: 13px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .campo-busca,
+        .campo-add {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        input {
+            padding: 11px 12px;
+            width: 100%;
+            border-radius: 8px;
+            border: none;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .input-codigo,
+        .input-serie {
+            max-width: 95px;
+            text-align: center;
+            font-weight: bold;
+            background: #f5f5f5;
+        }
+
+        .input-nome {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        form.form-add {
+            margin: 0;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #f3f3f3;
+            color: #222;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .cards-area {
+            width: min(1400px, calc(100% - 32px));
+            margin: 24px auto 0 auto;
+            padding-bottom: 30px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .card {
+            border-radius: 14px;
+            min-height: 165px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+            transition: transform 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .negativo-bg {
+            background: linear-gradient(180deg, #7d0000 0%, #a70000 100%);
+        }
+
+        .positivo-bg {
+            background: linear-gradient(180deg, #23784a 0%, #2fa866 100%);
+        }
+
+        .neutro {
+            background: linear-gradient(180deg, #2f2438 0%, #453452 100%);
+        }
+
+        .card-topo {
+            padding: 12px 12px 0 12px;
+        }
+
+        .faixa-card {
+            height: 5px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.85);
+        }
+
+        .badges-fornecedor {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .codigo-badge,
+        .serie-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.20);
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .nome {
+            font-weight: bold;
+            font-size: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.25;
+        }
+
+        .valor {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px 0 10px 0;
+        }
+
+        .negativo {
+            color: #ffe0e0;
+        }
+
+        .positivo {
+            color: #efffeb;
+        }
+
+        .card-rodape {
+            background: rgba(0,0,0,0.14);
+            padding: 10px 12px;
+        }
+
+        .acoes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .acoes-esquerda,
+        .acoes-direita {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .acao-link,
+        .acao-botao {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            text-decoration: none;
+            opacity: 0.95;
+        }
+
+        .acao-link:hover,
+        .acao-botao:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .form-excluir {
+            margin: 0;
+        }
+
+        .sem-resultados {
+            display: none;
+            margin-top: 18px;
+            background: rgba(47,36,56,0.95);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .alerta {
+            width: min(1040px, calc(100% - 32px));
+            margin: 18px auto 0 auto;
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
+        .ok {
+            background: rgba(36, 110, 68, 0.35);
+            border: 1px solid rgba(141, 255, 106, 0.18);
+        }
+
+        .erro {
+            background: rgba(183, 28, 28, 0.25);
+            border: 1px solid rgba(255, 120, 120, 0.25);
+        }
+
+        @media (max-width: 900px) {
+            .resumo-topo {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .area-controles {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .topo {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .topo-direita {
+                justify-content: center;
+            }
+
+            .resumo-topo {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-busca,
+            .campo-add {
+                flex-direction: column;
+            }
+
+            button,
+            .input-codigo,
+            .input-serie,
+            .input-nome {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .input-codigo,
+            .input-serie {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topo">
+    <div></div>
+    <h2 class="titulo">CONTROLE DE REBAIXAS</h2>
+
+    <div class="topo-direita">
+        {% if usuario_logado %}
+            <div class="usuario-badge">
+                👤 {{ usuario_logado[1] }} | {{ usuario_logado[3] }}
+            </div>
+
+            {% if usuario_logado[3] == "admin" %}
+                <a href="/usuarios" class="botao">🔐 Usuários</a>
+                <a href="/auditoria" class="botao">📋 Auditoria</a>
+                <a href="/backup" class="botao">💾 Backup do Sistema</a>
+            {% endif %}
+
+            <a href="/dashboard" class="botao">📊 Dashboard</a>
+            <a href="/logout" class="botao">Sair</a>
+        {% endif %}
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for categoria, mensagem in messages %}
+            <div class="alerta {{ categoria }}">{{ mensagem }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="painel-home">
+    <div class="resumo-topo">
+        <div class="mini-card">
+            <div class="label">Fornecedores</div>
+            <div class="numero">{{ total_fornecedores }}</div>
+        </div>
+
+        <div class="mini-card">
+            <div class="label">Negativos</div>
+            <div class="numero negativo">{{ total_negativos }}</div>
+        </div>
+
+        <div class="mini-card">
+            <div class="label">Positivos</div>
+            <div class="numero positivo">{{ total_positivos }}</div>
+        </div>
+
+        <div class="mini-card">
+            <div class="label">Saldo Geral</div>
+            <div class="numero {% if saldo_geral < 0 %}negativo{% else %}positivo{% endif %}">
+                R$ {{ "%.2f"|format(saldo_geral) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="area-controles">
+        <div class="bloco-controle">
+            <div class="bloco-titulo">Buscar fornecedor</div>
+            <div class="campo-busca">
+                <input type="text" id="busca" placeholder="Digite o nome, código ou série..." onkeyup="filtrar()">
+            </div>
+        </div>
+
+        <div class="bloco-controle">
+            <div class="bloco-titulo">Novo fornecedor</div>
+
+            {% if usuario_logado and usuario_logado[3] == "admin" %}
+            <form method="POST" action="/add_fornecedor" class="form-add">
+                <div class="campo-add">
+                    <input name="codigo" class="input-codigo" placeholder="Cód.">
+                    <input name="serie" class="input-serie" placeholder="Série">
+                    <input name="nome" class="input-nome" required placeholder="Nome do fornecedor">
+                    <button type="submit">Adicionar</button>
+                </div>
+            </form>
+            {% else %}
+            <div style="opacity:.8; font-size:13px;">Somente administrador pode cadastrar fornecedores.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="semResultados" class="sem-resultados">
+        Nenhum fornecedor encontrado.
+    </div>
+</div>
+
+<div class="cards-area">
+    <div class="container" id="listaFornecedores">
+        {% for f in fornecedores %}
+        <div class="card fornecedor-card {% if f.saldo < 0 %}negativo-bg{% elif f.saldo > 0 %}positivo-bg{% else %}neutro{% endif %}"
+             data-nome="{{ f.nome|lower }}"
+             data-codigo="{{ f.codigo|lower }}"
+             data-serie="{{ f.serie|lower }}">
+
+            <a href="/fornecedor/{{ f.id }}">
+                <div class="card-topo">
+                    <div class="faixa-card"></div>
+
+                    {% if f.codigo or f.serie %}
+                    <div class="badges-fornecedor">
+                        {% if f.codigo %}
+                            <div class="codigo-badge">COD: {{ f.codigo }}</div>
+                        {% endif %}
+                        {% if f.serie %}
+                            <div class="serie-badge">SÉRIE: {{ f.serie }}</div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <div class="nome">{{ f.nome }}</div>
+
+                    <div class="valor {% if f.saldo < 0 %}negativo{% else %}positivo{% endif %}">
+                        R$ {{ "%.2f"|format(f.saldo) }}
+                    </div>
+                </div>
+            </a>
+
+            <div class="card-rodape">
+                <div class="acoes">
+                    <div class="acoes-esquerda">
+                        {% if usuario_logado and usuario_logado[3] == "admin" %}
+                            <a href="/editar_fornecedor/{{ f.id }}" class="acao-link">✏️ Editar</a>
+                        {% else %}
+                            <span style="opacity:.8;">👁 Visualizar</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="acoes-direita">
+                        {% if usuario_logado and usuario_logado[3] == "admin" %}
+                        <form method="POST"
+                              action="/deletar_fornecedor/{{ f.id }}"
+                              class="form-excluir"
+                              onsubmit="return confirm('Deseja excluir este fornecedor?');">
+                            <button type="submit" class="acao-botao">🗑 Excluir</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function filtrar() {
+    let input = document.getElementById("busca").value.toLowerCase().trim();
+    let itens = document.getElementsByClassName("fornecedor-card");
+    let visiveis = 0;
+
+    for (let i = 0; i < itens.length; i++) {
+        let nome = itens[i].getAttribute("data-nome") || "";
+        let codigo = itens[i].getAttribute("data-codigo") || "";
+        let serie = itens[i].getAttribute("data-serie") || "";
+
+        let mostrar = nome.includes(input) || codigo.includes(input) || serie.includes(input);
+        itens[i].style.display = mostrar ? "" : "none";
+
+        if (mostrar) {
+            visiveis++;
+        }
+    }
+
+    document.getElementById("semResultados").style.display = visiveis === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

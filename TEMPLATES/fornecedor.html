@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ fornecedor[3] }}</title>
+
+    <style>
+        body {
+            background-color: #4b3b5a;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        .pagina {
+            width: min(1500px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 20px 0 30px 0;
+        }
+
+        .topo {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .titulo-linha {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .titulo-fornecedor {
+            margin: 0;
+            font-size: 34px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .codigo-badge,
+        .serie-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+        }
+
+        .subtitulo {
+            margin-top: 6px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .topo-acoes {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            background-color: #2f2438;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.12);
+            font-size: 14px;
+        }
+
+        .botao:hover {
+            opacity: 0.92;
+        }
+
+        .botao-pdf {
+            background-color: #b71c1c;
+        }
+
+        .painel-filtro {
+            background: rgba(22, 15, 30, 0.32);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .painel-filtro h3 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .linha-filtro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .linha-filtro form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .linha-filtro input,
+        .linha-filtro button {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .linha-filtro button {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .areas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .bloco {
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            padding: 16px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+
+        .bloco-rebaixas {
+            background: linear-gradient(180deg, #4a2f3a 0%, #2d2234 100%);
+        }
+
+        .bloco-pagamentos {
+            background: linear-gradient(180deg, #32413a 0%, #252d2a 100%);
+        }
+
+        .bloco h3 {
+            margin: 0 0 14px 0;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .form-lancamento {
+            display: grid;
+            grid-template-columns: 1.1fr 1.15fr 0.9fr 1.35fr auto;
+            gap: 8px;
+            margin-bottom: 14px;
+            align-items: center;
+        }
+
+        .form-lancamento input,
+        .form-lancamento button {
+            padding: 10px 10px;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .form-lancamento button {
+            cursor: pointer;
+            font-weight: bold;
+            background: #f1f1f1;
+            color: #222;
+        }
+
+        .campo-arquivo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 10px;
+            padding: 6px 8px;
+            height: 42px;
+            box-sizing: border-box;
+        }
+
+        .input-arquivo {
+            display: none;
+        }
+
+        .botao-arquivo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #222;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nome-arquivo {
+            font-size: 12px;
+            opacity: 0.85;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .tabela-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(31, 24, 40, 0.72);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            color: white;
+            padding: 10px 8px;
+            font-size: 14px;
+        }
+
+        .tabela-debitos th {
+            background-color: #ff7b00;
+        }
+
+        .tabela-pagamentos th {
+            background-color: #4CAF50;
+        }
+
+        td {
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 14px;
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        tr:hover td {
+            background-color: rgba(255,255,255,0.06);
+        }
+
+        .negativo {
+            color: #ff7d7d;
+            font-weight: bold;
+        }
+
+        .positivo {
+            color: #8dff6a;
+            font-weight: bold;
+        }
+
+        .acoes {
+            white-space: nowrap;
+        }
+
+        .acoes a,
+        .acoes form {
+            display: inline-block;
+            margin: 0 3px;
+        }
+
+        .btn-acao {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 17px;
+            padding: 0;
+        }
+
+        .link-anexo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.15s ease;
+        }
+
+        .link-anexo:hover {
+            background: rgba(255,255,255,0.24);
+            transform: scale(1.05);
+        }
+
+        .sem-anexo {
+            display: inline-block;
+            opacity: 0.45;
+            font-size: 14px;
+        }
+
+        .sem-dados {
+            text-align: center;
+            opacity: 0.75;
+            padding: 18px 0 6px 0;
+            font-size: 14px;
+        }
+
+        .resumo {
+            margin-top: 22px;
+            background-color: #1e3a5f;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.20);
+        }
+
+        .resumo h3 {
+            margin-top: 0;
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+
+        .resumo-linhas {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .resumo-item {
+            min-width: 200px;
+        }
+
+        .resumo-item .label {
+            font-size: 13px;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .resumo-item .valor {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .saldo-final {
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .dica-data {
+            grid-column: 1 / -1;
+            text-align: left;
+            font-size: 12px;
+            opacity: 0.75;
+            margin-top: -2px;
+            margin-bottom: 4px;
+        }
+
+        .alerta {
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+        }
+
+        .ok {
+            background: rgba(36, 110, 68, 0.35);
+            border: 1px solid rgba(141, 255, 106, 0.18);
+        }
+
+        .erro {
+            background: rgba(183, 28, 28, 0.25);
+            border: 1px solid rgba(255, 120, 120, 0.25);
+        }
+
+        @media (max-width: 1200px) {
+            .areas {
+                grid-template-columns: 1fr;
+            }
+
+            .form-lancamento {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-lancamento button {
+                grid-column: span 2;
+            }
+
+            .dica-data {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .topo {
+                grid-template-columns: 1fr;
+            }
+
+            .topo-acoes {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .titulo-fornecedor {
+                font-size: 28px;
+            }
+
+            .form-lancamento {
+                grid-template-columns: 1fr;
+            }
+
+            .form-lancamento button,
+            .dica-data {
+                grid-column: auto;
+            }
+
+            .resumo-linhas {
+                gap: 18px;
+            }
+
+            .saldo-final {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="pagina">
+
+    <div class="topo">
+        <div>
+            <div class="titulo-linha">
+                <h1 class="titulo-fornecedor">{{ fornecedor[3] }}</h1>
+
+                {% if fornecedor[1] %}
+                    <span class="codigo-badge">COD: {{ fornecedor[1] }}</span>
+                {% endif %}
+
+                {% if fornecedor[2] %}
+                    <span class="serie-badge">SÉRIE: {{ fornecedor[2] }}</span>
+                {% endif %}
+            </div>
+            <div class="subtitulo">Balanço do fornecedor</div>
+        </div>
+
+        <div class="topo-acoes">
+            <a href="/gerar_pdf_fornecedor/{{ fornecedor[0] }}{% if mes %}?mes={{ mes }}{% endif %}" class="botao botao-pdf">
+                📄 PDF
+            </a>
+
+            <a href="/exportar_excel_fornecedor/{{ fornecedor[0] }}{% if mes %}?mes={{ mes }}{% endif %}" class="botao">
+                📊 Excel
+            </a>
+
+            {% if usuario_logado and usuario_logado[3] == "admin" %}
+                <a href="/auditoria" class="botao">📋 Auditoria</a>
+                <a href="/backup" class="botao">💾 Backup</a>
+            {% endif %}
+
+            <a href="/" class="botao">Voltar</a>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for categoria, mensagem in messages %}
+                <div class="alerta {{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="painel-filtro">
+        <h3>Filtro por mês</h3>
+        <div class="linha-filtro">
+            <form method="GET">
+                <input type="month" name="mes" value="{{ mes if mes else '' }}">
+                <button type="submit">Filtrar</button>
+            </form>
+
+            {% if mes %}
+                <a href="/fornecedor/{{ fornecedor[0] }}" class="botao">Limpar filtro</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="areas">
+
+        <div class="bloco bloco-rebaixas">
+            <h3>Rebaixas</h3>
+
+            {% if usuario_logado and usuario_logado[3] == "admin" %}
+            <form method="POST" enctype="multipart/form-data" action="/add_debito/{{ fornecedor[0] }}" class="form-lancamento">
+                <input name="tipo" placeholder="Tipo" required>
+                <input name="data" placeholder="Ex: 16/02/2026 ou fev/2026" required>
+                <input type="number" step="0.01" name="valor" placeholder="Valor" required>
+
+                <div class="campo-arquivo">
+                    <label for="arquivo_debito" class="botao-arquivo">Selecionar</label>
+                    <input id="arquivo_debito" class="input-arquivo" type="file" name="arquivo" onchange="mostrarNomeArquivo(this, 'nome_arquivo_debito')">
+                    <span id="nome_arquivo_debito" class="nome-arquivo">Nenhum arquivo</span>
+                </div>
+
+                <button type="submit">Adicionar</button>
+                <div class="dica-data">Você pode digitar a data completa ou só mês/ano.</div>
+            </form>
+            {% else %}
+            <div class="sem-dados" style="padding-top:0; padding-bottom:14px;">Somente administrador pode lançar rebaixas.</div>
+            {% endif %}
+
+            <div class="tabela-wrapper">
+                <table class="tabela-debitos">
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                        <th>📎</th>
+                        <th>Usuário</th>
+                        <th>Ações</th>
+                    </tr>
+
+                    {% for d in debitos %}
+                    <tr>
+                        <td>{{ d[1] }}</td>
+                        <td>{{ d[2]|data_br }}</td>
+                        <td class="negativo">R$ {{ "%.2f"|format(d[3]) }}</td>
+                        <td>
+                            {% if d[4] %}
+                                <a href="/uploads/{{ d[4] }}"
+                                   target="_blank"
+                                   class="link-anexo"
+                                   title="{{ d[5] if d[5] else 'Abrir arquivo' }}">📎</a>
+                            {% else %}
+                                <span class="sem-anexo">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ d[6] }}</td>
+                        <td class="acoes">
+                            {% if usuario_logado and usuario_logado[3] == "admin" %}
+                                <a href="/editar_debito/{{ d[0] }}/{{ fornecedor[0] }}">✏️</a>
+                                <form action="/deletar_debito/{{ d[0] }}/{{ fornecedor[0] }}" method="POST" onsubmit="return confirm('Deseja realmente excluir este débito?');">
+                                    <button type="submit" class="btn-acao">❌</button>
+                                </form>
+                            {% else %}
+                                <span style="opacity:.75;">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                {% if not debitos %}
+                    <div class="sem-dados">Nenhum débito lançado.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="bloco bloco-pagamentos">
+            <h3>Pagamentos</h3>
+
+            {% if usuario_logado and usuario_logado[3] == "admin" %}
+            <form method="POST" enctype="multipart/form-data" action="/add_pagamento/{{ fornecedor[0] }}" class="form-lancamento">
+                <input name="tipo" placeholder="Tipo" required>
+                <input name="data" placeholder="Ex: 16/02/2026 ou fev/2026" required>
+                <input type="number" step="0.01" name="valor" placeholder="Valor" required>
+
+                <div class="campo-arquivo">
+                    <label for="arquivo_pagamento" class="botao-arquivo">Selecionar</label>
+                    <input id="arquivo_pagamento" class="input-arquivo" type="file" name="arquivo" onchange="mostrarNomeArquivo(this, 'nome_arquivo_pagamento')">
+                    <span id="nome_arquivo_pagamento" class="nome-arquivo">Nenhum arquivo</span>
+                </div>
+
+                <button type="submit">Adicionar</button>
+                <div class="dica-data">Você pode digitar a data completa ou só mês/ano.</div>
+            </form>
+            {% else %}
+            <div class="sem-dados" style="padding-top:0; padding-bottom:14px;">Somente administrador pode lançar pagamentos.</div>
+            {% endif %}
+
+            <div class="tabela-wrapper">
+                <table class="tabela-pagamentos">
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                        <th>📎</th>
+                        <th>Usuário</th>
+                        <th>Ações</th>
+                    </tr>
+
+                    {% for p in pagamentos %}
+                    <tr>
+                        <td>{{ p[1] }}</td>
+                        <td>{{ p[2]|data_br }}</td>
+                        <td class="positivo">R$ {{ "%.2f"|format(p[3]) }}</td>
+                        <td>
+                            {% if p[4] %}
+                                <a href="/uploads/{{ p[4] }}"
+                                   target="_blank"
+                                   class="link-anexo"
+                                   title="{{ p[5] if p[5] else 'Abrir arquivo' }}">📎</a>
+                            {% else %}
+                                <span class="sem-anexo">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ p[6] }}</td>
+                        <td class="acoes">
+                            {% if usuario_logado and usuario_logado[3] == "admin" %}
+                                <a href="/editar_pagamento/{{ p[0] }}/{{ fornecedor[0] }}">✏️</a>
+                                <form action="/deletar_pagamento/{{ p[0] }}/{{ fornecedor[0] }}" method="POST" onsubmit="return confirm('Deseja realmente excluir este pagamento?');">
+                                    <button type="submit" class="btn-acao">❌</button>
+                                </form>
+                            {% else %}
+                                <span style="opacity:.75;">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                {% if not pagamentos %}
+                    <div class="sem-dados">Nenhum pagamento lançado.</div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="resumo">
+        <h3>Resumo {% if mes %}({{ mes|data_br }}){% endif %}</h3>
+
+        <div class="resumo-linhas">
+            <div class="resumo-item">
+                <div class="label">Total Débitos</div>
+                <div class="valor negativo">R$ {{ "%.2f"|format(debitos | sum(attribute=3)) }}</div>
+            </div>
+
+            <div class="resumo-item">
+                <div class="label">Total Pagamentos</div>
+                <div class="valor positivo">R$ {{ "%.2f"|format(pagamentos | sum(attribute=3)) }}</div>
+            </div>
+        </div>
+
+        <div class="saldo-final {% if saldo < 0 %}negativo{% else %}positivo{% endif %}">
+            SALDO: R$ {{ "%.2f"|format(saldo) }}
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function mostrarNomeArquivo(input, idSpan) {
+        const span = document.getElementById(idSpan);
+
+        if (input.files && input.files.length > 0) {
+            span.textContent = input.files[0].name;
+        } else {
+            span.textContent = "Nenhum arquivo";
+        }
+    }
+</script>
+
+</body>
+</html>

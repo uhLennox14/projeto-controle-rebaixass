@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #4b3b5a, #2f2438);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .login-box {
+            width: min(420px, calc(100% - 30px));
+            background: rgba(22, 15, 30, 0.45);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            box-sizing: border-box;
+        }
+
+        .titulo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 8px 0;
+            text-shadow: 2px 2px 0 #2f2438;
+        }
+
+        .subtitulo {
+            text-align: center;
+            opacity: 0.85;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .campo {
+            margin-bottom: 14px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px 12px;
+            border: none;
+            border-radius: 10px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .botao {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #f3f3f3;
+            color: #222;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .alerta {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .erro {
+            background: rgba(183, 28, 28, 0.25);
+            border: 1px solid rgba(255, 120, 120, 0.25);
+            color: #ffd6d6;
+        }
+
+        .info {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1 class="titulo">Controle de Rebaixas</h1>
+    <div class="subtitulo">Acesso ao sistema</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for categoria, mensagem in messages %}
+                <div class="alerta {{ categoria }}">{{ mensagem }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="campo">
+            <label>Usuário</label>
+            <input type="text" name="usuario" required>
+        </div>
+
+        <div class="campo">
+            <label>Senha</label>
+            <input type="password" name="senha" required>
+        </div>
+
+        <button type="submit" class="botao">Entrar</button>
+    </form>
+
+    <div class="info">
+        Entre com seu usuário e senha para acessar o sistema.
+    </div>
+</div>
+
+</body>
+</html>

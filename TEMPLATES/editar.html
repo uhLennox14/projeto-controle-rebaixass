@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar</title>
+
+    <style>
+        body {
+            background-color: #4b3b5a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: min(460px, calc(100% - 30px));
+            margin: 70px auto;
+            background-color: #333;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .campo {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            opacity: 0.9;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 0;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        input[type="file"] {
+            background: #fff;
+            color: #222;
+        }
+
+        .texto-apoio {
+            font-size: 12px;
+            opacity: 0.75;
+            margin-top: 6px;
+            margin-bottom: 4px;
+            text-align: left;
+        }
+
+        .arquivo-box {
+            margin-top: 16px;
+            margin-bottom: 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .arquivo-box p {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .acoes {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .botao-voltar {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #555;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        a {
+            color: #7CFC00;
+        }
+
+        @media (max-width: 520px) {
+            .acoes {
+                flex-direction: column;
+            }
+
+            button,
+            .botao-voltar {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Editar {{ tipo_registro }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="campo">
+            <label>Tipo</label>
+            <input name="tipo" value="{{ item[1] }}" placeholder="Tipo" required>
+        </div>
+
+        <div class="campo">
+            <label>Data</label>
+            <input name="data" value="{{ item[2]|data_input }}" placeholder="Ex: 16/02/2026 ou fev/2026" required>
+            <div class="texto-apoio">Digite a data completa ou apenas mês/ano.</div>
+        </div>
+
+        <div class="campo">
+            <label>Valor</label>
+            <input type="number" step="0.01" name="valor" value="{{ item[3] }}" required>
+        </div>
+
+        <div class="arquivo-box">
+            <p><strong>Arquivo atual:</strong></p>
+
+            {% if item[4] %}
+                <a href="/uploads/{{ item[4] }}" target="_blank">📎 Ver arquivo</a>
+            {% else %}
+                <p>Sem arquivo</p>
+            {% endif %}
+        </div>
+
+        <div class="campo">
+            <label>Trocar arquivo</label>
+            <input type="file" name="arquivo">
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Salvar</button>
+            <a href="/fornecedor/{{ fornecedor_id }}" class="botao-voltar">Voltar</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
